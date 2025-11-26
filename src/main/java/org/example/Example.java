@@ -3,6 +3,7 @@ package org.example;
 import org.example.visitor.ClassPrinter;
 import org.objectweb.asm.ClassReader;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.jar.JarEntry;
@@ -13,17 +14,20 @@ public class Example {
     public static void main(String[] args) throws IOException {
 //        var printer = new ByteCodePrinter();
 //        printer.printBubbleSortBytecode();
-        try (JarFile sampleJar = new JarFile("src/main/resources/sample.jar")) {
-            Enumeration<JarEntry> enumeration = sampleJar.entries();
+//        try (JarFile sampleJar = new JarFile("src/main/resources/sample.jar")) {
+//            Enumeration<JarEntry> enumeration = sampleJar.entries();
+//
+//            while (enumeration.hasMoreElements()) {
+//                JarEntry entry = enumeration.nextElement();
+//                if (entry.getName().endsWith(".class")) {
+//                    ClassPrinter cp = new ClassPrinter();
+//                    ClassReader cr = new ClassReader(sampleJar.getInputStream(entry));
+//                    cr.accept(cp, 0);
+//                }
+//            }
+//        }
 
-            while (enumeration.hasMoreElements()) {
-                JarEntry entry = enumeration.nextElement();
-                if (entry.getName().endsWith(".class")) {
-                    ClassPrinter cp = new ClassPrinter();
-                    ClassReader cr = new ClassReader(sampleJar.getInputStream(entry));
-                    cr.accept(cp, 0);
-                }
-            }
-        }
+        JarMetrics jarMetrics = new JarMetrics("src/main/resources/lab2-DenisStepanidenko.jar");
+        jarMetrics.getMetrics();
     }
 }
