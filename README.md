@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/9A22t-SS)
 Разработать standalone приложение, которое имеет следующие возможности:
 
 Принимает на вход проект в виде .jar файла
@@ -17,3 +18,4 @@
 Гайд по использованию ASM: https://asm.ow2.io/asm4-guide.pdf
 
 Дополнительное (необязательное задание): сделайте агента для сбора покрытия по строчкам
+TODO: подумать как это можно реализовать
