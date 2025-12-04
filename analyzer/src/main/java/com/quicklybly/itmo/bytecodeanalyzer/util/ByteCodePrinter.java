@@ -1,4 +1,4 @@
-package org.example.util;
+package com.quicklybly.itmo.bytecodeanalyzer.util;
 
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
