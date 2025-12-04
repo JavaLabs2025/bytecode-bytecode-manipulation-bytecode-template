@@ -1,6 +1,6 @@
 package org.example;
 
-import org.example.visitor.ClassPrinter;
+import org.example.visitorы.ClassPrinter;
 import org.objectweb.asm.ClassReader;
 
 import java.io.IOException;
