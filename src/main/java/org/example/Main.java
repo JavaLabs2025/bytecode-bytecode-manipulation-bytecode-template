@@ -1,20 +1,38 @@
 package org.example;
 
+import org.example.coverage.CoverageCollector;
+import org.example.coverage.CoverageReport;
+import org.example.coverage.CoverageTransformer;
 import org.example.metrics.Metrics;
 import org.example.visitor.ClassAnalyzer;
 import org.objectweb.asm.ClassReader;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.lang.instrument.Instrumentation;
 import java.util.Enumeration;
 import java.util.Locale;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class Main {
+    private static final CoverageCollector collector = CoverageCollector.getInstance();
+
+    public static void premain(String agentArgs, Instrumentation inst) {
+        inst.addTransformer(new CoverageTransformer(), true);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("[LineCoverageAgent] Saving coverage report...");
+            CoverageReport report = collector.generateReport();
+            try {
+                report.saveToFile("coverage-report.json");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            report.printSummary();
+        }));
+    }
 
     public static void main(String[] args) throws IOException {
-
         String inputJar = "src/main/resources/fescar.zip";
         String outputFile = "src/main/resources/output.json";
 

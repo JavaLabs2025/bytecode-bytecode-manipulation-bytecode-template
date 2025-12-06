@@ -3,10 +3,7 @@ package org.example.visitor;
 import org.example.metrics.ABCMetrics;
 import org.example.metrics.ClassMetrics;
 import org.example.metrics.Metrics;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.FieldVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.*;
 
 public class ClassAnalyzer extends ClassVisitor {
     private final Metrics metrics;

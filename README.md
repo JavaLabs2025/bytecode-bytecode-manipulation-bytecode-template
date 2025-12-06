@@ -18,3 +18,12 @@
 Гайд по использованию ASM: https://asm.ow2.io/asm4-guide.pdf
 
 Дополнительное (необязательное задание): сделайте агента для сбора покрытия по строчкам
+
+Чтобы получить агента для сбора покрытия по строчкам
+```
+./gradlew shadowJar
+```
+Запуск в режиме агента
+```
+java -javaagent:build/libs/coverage-agent-1.0-all.jar -jar <your jar file>
+```
