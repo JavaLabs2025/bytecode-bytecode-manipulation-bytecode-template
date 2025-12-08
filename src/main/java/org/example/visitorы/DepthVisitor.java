@@ -33,11 +33,6 @@ public class DepthVisitor extends ClassVisitor {
     @Override
     public void visit(int version, int access, String name, String signature, 
                      String superName, String[] interfaces) {
-        // Игнорируем интерфейсы
-        if ((access & Opcodes.ACC_INTERFACE) != 0) {
-            return;
-        }
-        
         ClassMetrics metrics = metricsMap.computeIfAbsent(name, ClassMetrics::new);
         int depth = hierarchyBuilder.getInheritanceDepth(name);
         metrics.setDepth(depth);

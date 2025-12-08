@@ -32,11 +32,6 @@ public class FieldsCounterVisitor extends ClassVisitor {
     @Override
     public void visit(int version, int access, String name, String signature, 
                      String superName, String[] interfaces) {
-        // Игнорируем интерфейсы
-        if ((access & Opcodes.ACC_INTERFACE) != 0) {
-            return;
-        }
-        
         currentClassName = name;
         fieldCount = 0;
         metricsMap.computeIfAbsent(name, ClassMetrics::new);

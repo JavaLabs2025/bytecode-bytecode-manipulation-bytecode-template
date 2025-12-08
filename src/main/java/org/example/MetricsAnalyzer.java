@@ -15,11 +15,9 @@ public class MetricsAnalyzer {
     public static void main(String[] args) {
         try {
             Config config = ConfigReader.readConfig();
-            String inputJar = config.getInputJar();
-            String outputJson = config.getOutputJson();
-            Resulter metrics = analyzeJar(inputJar);
+            Resulter metrics = analyzeJar(config.getInputJar());
             print(metrics);
-            JsonMarshaler.write(metrics, outputJson);
+            JsonMarshaler.write(metrics, config.getOutputJson());
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
