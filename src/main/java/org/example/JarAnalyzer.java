@@ -1,6 +1,7 @@
 package org.example;
 
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
 
 import java.io.IOException;
 import java.util.Enumeration;
@@ -14,7 +15,7 @@ public class JarAnalyzer {
         this.jarPath = jarPath;
     }
 
-    public void processClasses(org.objectweb.asm.ClassVisitor visitor) throws IOException {
+    public void processClasses(ClassVisitor visitor) throws IOException {
         try (JarFile jarFile = new JarFile(jarPath)) {
             Enumeration<JarEntry> entries = jarFile.entries();
             

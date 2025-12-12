@@ -1,7 +1,6 @@
 package org.example.visitorы;
 
 import org.example.ClassMetrics;
-import org.example.misc.ClassHierarchyBuilder;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
@@ -9,13 +8,14 @@ import org.objectweb.asm.Opcodes;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * {@link ClassVisitor}, который определяет количество методов,
  * переопределяющих методы родительских классов.
  */
 public class OverriddenMethodsVisitor extends ClassVisitor {
-    private final ClassHierarchyBuilder hierarchyBuilder;
+    private final Supplier<Map<String, String>> classToParentSupplier;
     private final Map<String, ClassMetrics> metricsMap;
     private final Map<String, Set<String>> classMethods = new HashMap<>();
     private String currentClassName;
@@ -24,11 +24,11 @@ public class OverriddenMethodsVisitor extends ClassVisitor {
     /**
      * Создает визитор подсчета переопределенных методов.
      *
-     * @param hierarchyBuilder построитель иерархии классов для поиска родителей
+     * @param classToParentSupplier поставщик карты иерархии классов (класс -> родитель)
      */
-    public OverriddenMethodsVisitor(ClassHierarchyBuilder hierarchyBuilder) {
+    public OverriddenMethodsVisitor(Supplier<Map<String, String>> classToParentSupplier) {
         super(Opcodes.ASM9);
-        this.hierarchyBuilder = hierarchyBuilder;
+        this.classToParentSupplier = classToParentSupplier;
         this.metricsMap = new HashMap<>();
     }
 
@@ -85,7 +85,7 @@ public class OverriddenMethodsVisitor extends ClassVisitor {
      */
     private int countOverriddenMethods(String className, Set<String> methods) {
         int count = 0;
-        Map<String, String> classToParent = hierarchyBuilder.getClassToParent();
+        Map<String, String> classToParent = classToParentSupplier.get();
         String parent = classToParent.get(className);
         
         if (parent == null || parent.equals("java/lang/Object")) {

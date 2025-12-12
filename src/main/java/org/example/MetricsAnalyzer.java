@@ -2,7 +2,6 @@ package org.example;
 
 import org.example.consoler.Config;
 import org.example.consoler.Resulter;
-import org.example.misc.ClassHierarchyBuilder;
 import org.example.misc.ConfigReader;
 import org.example.misc.JsonMarshaler;
 import org.example.visitorы.*;
@@ -26,29 +25,12 @@ public class MetricsAnalyzer {
 
     private static Resulter analyzeJar(String jarPath) throws IOException {
         JarAnalyzer jarAnalyzer = new JarAnalyzer(jarPath);
-        
-        ClassHierarchyBuilder hierarchyBuilder = new ClassHierarchyBuilder();
-        jarAnalyzer.processClasses(hierarchyBuilder);
-        
-        List<ClassMetrics> classMetricsList;
-
-        MultiVisitor multiVisitor = getMultiVisitor(hierarchyBuilder);
+        MultiVisitor multiVisitor = new MultiVisitor();
 
         jarAnalyzer.processClasses(multiVisitor);
-        classMetricsList = multiVisitor.getClassMetricsList();
+        List<ClassMetrics> classMetricsList = multiVisitor.getClassMetricsList();
         
         return calculateAggregatedMetrics(classMetricsList);
-    }
-
-    private static MultiVisitor getMultiVisitor(ClassHierarchyBuilder hierarchyBuilder) {
-        DepthVisitor inheritanceVisitor = new DepthVisitor(hierarchyBuilder);
-        ABCMetricVisitor abcVisitor = new ABCMetricVisitor();
-        OverriddenMethodsVisitor overriddenVisitor = new OverriddenMethodsVisitor(hierarchyBuilder);
-        FieldsCounterVisitor fieldsVisitor = new FieldsCounterVisitor();
-
-        return new MultiVisitor(
-            inheritanceVisitor, abcVisitor, overriddenVisitor, fieldsVisitor
-        );
     }
 
     private static Resulter calculateAggregatedMetrics(
