@@ -1,4 +1,4 @@
-package org.example.util;
+package org.example.misc;
 
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;

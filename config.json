@@ -1,0 +1,5 @@
+{
+  "inputJar": "src/main/resources/sample.jar",
+  "outputJson": "metrics.json"
+}
+
